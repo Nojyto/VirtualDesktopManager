@@ -1,5 +1,4 @@
-<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:noNamespaceSchemaLocation="VirtualDesktopManager.xsd" Sdk="Microsoft.NET.Sdk.Worker">
+<Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
     <TargetFramework>net8.0-windows10.0.19041</TargetFramework>
@@ -7,6 +6,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>dotnet-VirtualDesktopManager-b85155b1-f08a-4ede-98e0-68f2d1b6f4f7</UserSecretsId>
     <UseWindowsForms>true</UseWindowsForms>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <OutputType>WinExe</OutputType>
   </PropertyGroup>
 
   <ItemGroup>

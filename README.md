@@ -49,21 +49,8 @@ Run the application locally for development:
 dotnet run
 ```
 
-Clean the project directory:
+Build published version:
 
 ```shell
-dotnet clean
-```
-
-Build the project in Release mode:
-
-```shell
-dotnet build -c Release
-```
-
-Publish a single, self-contained .exe for production:
-This command creates a single executable file that can be run on any 64-bit Windows machine, even without the .NET SDK installed.
-
-```shell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+dotnet publish
 ```
