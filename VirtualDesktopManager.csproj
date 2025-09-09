@@ -1,16 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk.Worker">
 
   <PropertyGroup>
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>dotnet-VirtualDesktopManager-b85155b1-f08a-4ede-98e0-68f2d1b6f4f7</UserSecretsId>
     <UseWindowsForms>true</UseWindowsForms>
 
+    <Company>Your Name</Company>
+    <Product>Virtual Desktop Manager</Product>
+    <Description>A lightweight utility to manage Windows virtual desktops with hotkeys.</Description>
+    <Copyright>Copyright © 2024</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
-    <OutputType>WinExe</OutputType>
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
