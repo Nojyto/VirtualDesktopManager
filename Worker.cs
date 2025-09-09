@@ -1,6 +1,8 @@
+using VirtualDesktopManager.Managers;
+
 namespace VirtualDesktopManager;
 
-public class Worker(ILogger<Worker> logger, ILoggerFactory loggerFactory) : BackgroundService
+public class Worker(ILogger<Worker> logger, HotkeyManager hotkeyManager) : BackgroundService
 {
     protected override Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -10,10 +12,9 @@ public class Worker(ILogger<Worker> logger, ILoggerFactory loggerFactory) : Back
         {
             try
             {
-                var desktopManager = new Managers.DesktopManager(loggerFactory.CreateLogger<Managers.DesktopManager>());
-                var hotkeyManager = new Managers.HotkeyManager(loggerFactory.CreateLogger<Managers.HotkeyManager>(), desktopManager);
-
+                hotkeyManager.Initialize();
                 hotkeyManager.MessageLoop(stoppingToken);
+
                 tcs.SetResult(true);
             }
             catch (Exception ex)
@@ -31,7 +32,7 @@ public class Worker(ILogger<Worker> logger, ILoggerFactory loggerFactory) : Back
 
     public override Task StopAsync(CancellationToken cancellationToken)
     {
-        logger.LogInformation("Virtual Desktop Manager stopping.");
+        logger.LogInformation("Virtual Desktop Manager is stopping.");
         return base.StopAsync(cancellationToken);
     }
 }
