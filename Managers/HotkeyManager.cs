@@ -1,12 +1,14 @@
 using Microsoft.Extensions.Options;
 using VirtualDesktopManager.Core;
-using static VirtualDesktopManager.Core.Win32;
-
+using static VirtualDesktopManager.Core.NativeMethods;
 namespace VirtualDesktopManager.Managers;
 
-public class HotkeyManager(ILogger<HotkeyManager> logger, DesktopManager desktopManager, IOptions<List<HotkeyConfig>> hotkeyOptions)
+public class HotkeyManager(
+    ILogger<HotkeyManager> logger,
+    DesktopManager desktopManager,
+    IOptions<List<HotkeyConfig>> hotkeyOptions)
 {
-    private enum HotkeyActionType { SwitchToDesktop, CreateDesktop, DeleteCurrentDesktop }
+    private enum HotkeyActionType { SwitchToDesktop, CreateDesktop, DeleteCurrentDesktop, CloseApplication }
     private record HotkeyDefinition(int Id, Keys Key, uint Modifiers, HotkeyActionType Action, int ActionParam = 0);
 
     private readonly List<HotkeyDefinition> _hotkeys = [];
@@ -70,7 +72,7 @@ public class HotkeyManager(ILogger<HotkeyManager> logger, DesktopManager desktop
 
     public void MessageLoop(CancellationToken stoppingToken)
     {
-        stoppingToken.Register(() => PostThreadMessage(GetCurrentThreadId(), 0x0012, IntPtr.Zero, IntPtr.Zero));
+        stoppingToken.Register(() => PostThreadMessage(GetCurrentThreadId(), WM_QUIT, IntPtr.Zero, IntPtr.Zero));
         RegisterAllHotkeys();
 
         while (GetMessage(out MSG msg, IntPtr.Zero, 0, 0))
@@ -100,6 +102,10 @@ public class HotkeyManager(ILogger<HotkeyManager> logger, DesktopManager desktop
                     break;
                 case HotkeyActionType.DeleteCurrentDesktop:
                     desktopManager.DeleteCurrentDesktop();
+                    break;
+                case HotkeyActionType.CloseApplication:
+                    logger.LogInformation("Shutdown hotkey pressed. Application is stopping.");
+                    PostThreadMessage(GetCurrentThreadId(), WM_QUIT, IntPtr.Zero, IntPtr.Zero);
                     break;
             }
         }

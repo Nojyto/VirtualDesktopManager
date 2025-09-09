@@ -2,9 +2,12 @@ using VirtualDesktopManager.Managers;
 
 namespace VirtualDesktopManager;
 
-public class Worker(ILogger<Worker> logger, HotkeyManager hotkeyManager) : BackgroundService
+public class Worker(
+    ILogger<Worker> logger,
+    HotkeyManager hotkeyManager,
+    IHostApplicationLifetime applicationLifetime) : BackgroundService
 {
-    protected override Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var tcs = new TaskCompletionSource<bool>();
 
@@ -27,7 +30,10 @@ public class Worker(ILogger<Worker> logger, HotkeyManager hotkeyManager) : Backg
         messageLoopThread.SetApartmentState(ApartmentState.STA);
         messageLoopThread.Start();
 
-        return tcs.Task;
+        await tcs.Task;
+
+        logger.LogInformation("Message loop has ended. Initiating application shutdown.");
+        applicationLifetime.StopApplication();
     }
 
     public override Task StopAsync(CancellationToken cancellationToken)
