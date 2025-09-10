@@ -11,6 +11,7 @@ builder.Services.Configure<List<HotkeyConfig>>(builder.Configuration.GetSection(
 builder.Services.AddSingleton<DesktopManager>();
 builder.Services.AddSingleton<HotkeyManager>();
 builder.Services.AddSingleton<TrayIconManager>();
+builder.Services.AddSingleton<WidgetManager>();
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();

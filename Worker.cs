@@ -6,6 +6,7 @@ public class Worker(
     ILogger<Worker> logger,
     HotkeyManager hotkeyManager,
     TrayIconManager trayIconManager,
+    WidgetManager widgetManager,
     IHostApplicationLifetime applicationLifetime) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -16,8 +17,9 @@ public class Worker(
 
             var hotkeyLoopTask = RunOnNewStaThread(() => hotkeyManager.MessageLoop(stoppingToken));
             var trayIconTask = RunOnNewStaThread(() => trayIconManager.Run(stoppingToken));
+            var widgetTask = RunOnNewStaThread(() => widgetManager.Run(stoppingToken));
 
-            await Task.WhenAny(hotkeyLoopTask, trayIconTask);
+            await Task.WhenAny(hotkeyLoopTask, trayIconTask, widgetTask);
         }
         catch (Exception ex)
         {
