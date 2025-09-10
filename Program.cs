@@ -10,8 +10,7 @@ builder.Services.Configure<List<HotkeyConfig>>(builder.Configuration.GetSection(
 // --- Dependency Injection Setup ---
 builder.Services.AddSingleton<DesktopManager>();
 builder.Services.AddSingleton<HotkeyManager>();
-
-// Register the Worker service itself.
+builder.Services.AddSingleton<TrayIconManager>();
 builder.Services.AddHostedService<Worker>();
 
 var host = builder.Build();
